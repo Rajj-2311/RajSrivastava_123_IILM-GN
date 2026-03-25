@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AI Sentiment Analysis{% endblock %}</title>
+
+    <!-- CSS & Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+
+    <!-- Charts -->
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- 🟢 FULLSCREEN START SCREEN -->
+    <div id="start-screen">
+        <div class="center-box">
+            <h1>Welcome to <b>SentiGram</b> 🎧</h1>
+            <button id="start-btn">Start Experience</button>
+        </div>
+    </div>
+
+    <!-- 🔥 BACKGROUND VIDEO -->
+    <video autoplay muted loop playsinline id="bg-video">
+        <source src="{{ url_for('static', filename='videos/bg.mp4') }}" type="video/mp4">
+    </video>
+
+    <!-- 🔊 BACKGROUND MUSIC -->
+    <audio id="bg-music" loop>
+        <source src="{{ url_for('static', filename='music/song.mp3') }}" type="audio/mpeg">
+    </audio>
+
+    <!-- 🔽 MUSIC PLAY CODE -->
+    <script>
+        const music = document.getElementById("bg-music");
+        document.getElementById("start-btn").addEventListener("click", function () {
+            music.play();  // << song auto start
+            document.getElementById("start-screen").style.display = "none";
+        });
+    </script>
+
+    <!-- 🎨 START SCREEN STYLE -->
+    <style>
+        #start-screen {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.92);
+            color: white;
+            display: flex; align-items: center; justify-content: center;
+            z-index: 9999;
+        }
+        .center-box { text-align: center; }
+        #start-btn {
+            padding: 15px 40px; font-size: 18px;
+            border: none; border-radius: 10px;
+            background: #1391eb; color: white;
+            cursor: pointer; transition: 0.3s;
+        }
+        #start-btn:hover { background: #0c6db1; transform: scale(1.05); }
+    </style>
+    <!-- END START SCREEN -->
+
+
+
+
+    <!-- 🧠 NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('index') }}">
+                <i class="fas fa-brain me-2"></i> SentiGram
+            </a>
+
+            <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li><a class="nav-link" href="{{ url_for('index') }}"><i class="fas fa-home me-1"></i>Dashboard</a></li>
+                    <li><a class="nav-link" href="{{ url_for('history') }}"><i class="fas fa-history me-1"></i>History</a></li>
+                </ul>
+                <button class="theme-toggle btn" onclick="toggleTheme()">
+                    <i class="fas fa-moon" id="theme-icon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="container mt-4">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert alert-{{ 'danger' if category == 'error' else 'success' }} alert-dismissible fade show fade-in">
+            <i class="fas fa-{{ 'exclamation-triangle' if category == 'error' else 'check-circle' }} me-2"></i>
+            {{ message }} <button class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %} {% endif %} {% endwith %}
+        {% block content %}{% endblock %}
+    </div>
+
+
+    <!-- BACK TO TOP BUTTON -->
+    <button class="fab" onclick="scrollToTop()" title="Back to Top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // THEME TOGGLE
+        function toggleTheme() {
+            const body = document.body,
+                icon = document.getElementById('theme-icon');
+            body.classList.toggle('dark-theme');
+            icon.className = body.classList.contains('dark-theme') ? 'fas fa-sun' : 'fas fa-moon';
+        }
+
+        // SCROLL TO TOP
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+
+</body>
+</html>
